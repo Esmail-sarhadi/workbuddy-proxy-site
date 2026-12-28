@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>workbuddy-proxy · Free-First — اعتبارت را آخرین گزینه خرج کن</title>
+  <meta name="description" content="فورک Free-First از workbuddy-proxy: اول مدل‌های صفر-اعتبار، بعد سهمیه‌ی رایگان بقیه، و اعتبار پولی فقط در آخرین لحظه. همراه shim برای Claude Code و استخر LRU اکانت‌ها." />
+  <meta property="og:title" content="workbuddy-proxy · Free-First" />
+  <meta property="og:description" content="Zero-credit models before paid twins. Credits untouched. Built for Claude Code." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#06090d" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">پرش به محتوا</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="workbuddy-proxy free-first">
+        <img src="/assets/favicon.svg" alt="" width="34" height="34" />
+        <span class="brand-text ltr">workbuddy<span class="brand-dash">-proxy</span></span>
+        <span class="ver-pill ltr">v1.0.17-free-first</span>
+      </a>
+      <nav class="main-nav" aria-label="Main" data-i18n-aria="navAria">
+        <a href="#simulator" data-i18n="navSim">شبیه‌ساز</a>
+        <a href="#pool" data-i18n="navPool">استخر اکانت</a>
+        <a href="#shim" data-i18n="navShim">معماری و Shim</a>
+        <a href="#quickstart" data-i18n="navStart">شروع سریع</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language / تغییر زبان">
+          <span class="lang-opt" data-lang-opt="fa">FA</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+        <a class="btn btn-ghost btn-sm ltr" href="https://github.com/Esmail-sarhadi/workbuddy-proxy" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.15c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow reveal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="heroEyebrow">workbuddy-proxy ۱.۰.۱۷ · نسخه‌ی رایگان‌اول · مجوز MIT</span>
+        </div>
+        <h1 class="reveal" data-i18n="heroTitle">اول <span class="grad-text">رایگان.</span><br />اعتبار، آخرین گزینه.</h1>
+        <p class="hero-lead reveal" data-i18n="heroLead">مدل اول که سهمیه‌اش تمام شود، نسخه‌ی پولی تا پیش از همه‌ی مدل‌های رایگان دیگر در صف قرار می‌گرفت و اعتبارت بی‌صدا می‌سوخت. این نسخه زنجیره‌ی جایگزین را بازچینش می‌کند، ۱۰ اکانت را یکسان در سرویس می‌گیرد و Claude Code را هم به این استخر وصل می‌کند.</p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-primary" href="https://github.com/Esmail-sarhadi/workbuddy-proxy" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.15c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <span data-i18n="ctaGithub">مشاهده در گیت‌هاب</span>
+          </a>
+          <a class="btn btn-outline" href="#simulator">
+            <span data-i18n="ctaSim">امتحان شبیه‌ساز زنده</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <dl class="hero-metrics reveal">
+          <div class="metric">
+            <dt data-i18n="m1Label">اعتبار باقی‌مانده</dt>
+            <dd class="mono accent-text ltr">3390.13</dd>
+            <dd class="metric-sub" data-i18n="m1Sub">از 3390.13 — دست‌نخورده</dd>
+          </div>
+          <div class="metric">
+            <dt data-i18n="m2Label">ترتیب انتخاب مدل</dt>
+            <dd class="mono ltr">0 cr <span class="muted">→</span> paid</dd>
+            <dd class="metric-sub" data-i18n="m2Sub">رایگان‌ها پیش از جایگزین پولی</dd>
+          </div>
+          <div class="metric">
+            <dt data-i18n="m3Label">تست‌های خودکار</dt>
+            <dd class="mono accent-text ltr">17 / 17</dd>
+            <dd class="metric-sub" data-i18n="m3Sub">Linux و Windows در CI</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="terminal corner-frame ltr">
+          <div class="term-bar">
+            <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="term-title">wbp · route trace · :3020</span>
+            <span class="term-live"><span class="pulse-dot"></span>LIVE</span>
+          </div>
+          <div class="term-body mono" id="heroTerm" aria-live="off"></div>
+        </div>
+        <div class="floating-ledger corner-frame ltr">
+          <div class="ledger-label" data-i18n="ledgerLabel">Pool credit ledger</div>
+          <div class="ledger-val mono"><span>3390.13</span><span class="ledger-arrow">→</span><span class="accent-text">3390.13</span></div>
+          <div class="ledger-note"><span class="badge badge-free" data-i18n="zeroSpent">۰ اعتبار خرج شد</span> <span class="mono muted">hy4.1-flash · 3.6s</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track mono" id="tickerTrack">
+        <span>ZERO-CREDIT BEFORE PAID TWIN</span><i>◆</i>
+        <span>LEAST-RECENTLY-USED POOL</span><i>◆</i>
+        <span>ANTHROPIC SHIM :3021</span><i>◆</i>
+        <span>NO 403 / CODE 11128</span><i>◆</i>
+        <span>DAILY CHECK-IN CLAIM</span><i>◆</i>
+        <span>ZERO RUNTIME DEPENDENCIES</span><i>◆</i>
+        <span>SANDBOXED TEST RUNNER</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- SIMULATOR -->
+    <section class="section wrap" id="simulator">
+      <div class="section-head reveal">
+        <span class="sec-num mono">01 / SIMULATOR</span>
+        <h2 data-i18n="simTitle">ببین چرا اعتبارت سوخته بود</h2>
+        <p data-i18n="simDesc">درخواست برای <code class="mono" dir="ltr">deepseek-v4.1-flash</code> را بفرست. سهمیه‌ی مدل‌ها را خالی کن و مقایسه کن که فورک ما کجا می‌رود و نسخه‌ی اصلی (upstream) کجا اعتبار می‌سوزاند.</p>
+      </div>
+
+      <div class="sim-panel corner-frame reveal">
+        <div class="sim-toolbar">
+          <div class="seg-group" role="group" aria-label="Routing policy" id="modeGroup">
+            <button type="button" class="seg active" data-mode="fork" aria-pressed="true" data-i18n="modeFork">نسخه‌ی ما (prefer)</button>
+            <button type="button" class="seg" data-mode="free" aria-pressed="false" data-i18n="modeFree">حالت free (بدون اعتبار)</button>
+            <button type="button" class="seg seg-warn" data-mode="upstream" aria-pressed="false" data-i18n="modeUpstream">نسخه‌ی اصلی 1.0.17</button>
+          </div>
+          <div class="sim-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="simSend">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              <span data-i18n="simSend">ارسال درخواست</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="simDrainFirst" data-i18n="simDrainFirst">خالی کردن سهمیه‌ی اول</button>
+            <button type="button" class="btn btn-outline btn-sm" id="simDrainAll" data-i18n="simDrainAll">خالی کردن همه‌ی رایگان‌ها</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="simReset" data-i18n="simReset">بازنشانی</button>
+          </div>
+        </div>
+
+        <div class="chain-wrap ltr">
+          <div class="chain-label mono" data-i18n="chainLabel" dir="auto">fallbackChain("deepseek-v4.1-flash") — from left to right:</div>
+          <div class="chain-track" id="chainTrack" aria-live="off"></div>
+        </div>
+
+        <div class="sim-bottom">
+          <div class="sim-ledger mono ltr">
+            <div class="sl-box" id="slBalanceBox">
+              <span class="sl-key" data-i18n="slBalance" dir="auto">اعتبار استخر</span>
+              <span class="sl-val" id="slBalance">3390.13</span>
+            </div>
+            <div class="sl-box">
+              <span class="sl-key" data-i18n="slFree" dir="auto">پاسخ رایگان</span>
+              <span class="sl-val accent-text" id="slFreeCount">0</span>
+            </div>
+            <div class="sl-box">
+              <span class="sl-key" data-i18n="slPaid" dir="auto">پاسخ پولی</span>
+              <span class="sl-val amber-text" id="slPaidCount">0</span>
+            </div>
+          </div>
+          <div class="sim-status" id="simStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POOL -->
+    <section class="section wrap" id="pool">
+      <div class="section-head reveal">
+        <span class="sec-num mono">02 / ACCOUNT POOL</span>
+        <h2 data-i18n="poolTitle">اکانت جدید، از درخواست بعدی در صف</h2>
+        <p data-i18n="poolDesc">قبلاً حسابِ <code class="mono">primary</code> همه‌ی ترافیک را می‌بلعید و اکانت‌های تازه‌اضافه‌شده پشت صف بی‌خبری می‌ماندند (روایتی واقعی: ۲۵۷۲ درخواست روی یک حساب در برابر ۸۱ روی بقیه). حالا در هر سطح سلامت، اکانتِ «کمتر-استفاده‌شده» اول انتخاب می‌شود.</p>
+      </div>
+
+      <div class="pool-grid">
+        <div class="pool-card corner-frame reveal">
+          <div class="pool-card-head">
+            <div class="seg-group" role="group" aria-label="Pool ordering" id="poolModeGroup">
+              <button type="button" class="seg seg-warn" data-pool-mode="primary" aria-pressed="false" data-i18n="poolOld">قبل: primary-first</button>
+              <button type="button" class="seg active" data-pool-mode="lru" aria-pressed="true" data-i18n="poolNew">بعد: LRU نسخه‌ی ما</button>
+            </div>
+            <div class="pool-btns">
+              <button type="button" class="btn btn-outline btn-sm" id="poolRun200" data-i18n="poolRun200">+۲۰۰ درخواست</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="poolReset" data-i18n="poolReset">صفر کردن</button>
+            </div>
+          </div>
+          <div class="bars ltr" id="poolBars" role="img" aria-label="Account request distribution chart"></div>
+          <div class="pool-legend mono">
+            <span class="legend-item"><i class="dot dot-accent"></i><span data-i18n="legActive">سرویس‌دهنده در چرخش</span></span>
+            <span class="legend-item"><i class="dot dot-amber"></i><span data-i18n="legPrimary">حساب primary</span></span>
+            <span class="legend-item"><span data-i18n="poolTotalLabel">مجموع درخواست‌ها:</span> <b id="poolTotal">0</b></span>
+          </div>
+        </div>
+
+        <div class="stack-cards">
+          <article class="mini-card reveal">
+            <div class="mini-icon mono">01</div>
+            <h3 data-i18n="pCard1T">مُهر lastUsedAt هنگام گرفتن نوبت</h3>
+            <p data-i18n="pCard1B">زمان استفاده هم‌زمان با برداشتن قفل اکانت ثبت می‌شود، بنابراین درخواست‌های هم‌زمان روی ۱۰ اکانت پخش می‌شوند، نه همه روی یکی.</p>
+          </article>
+          <article class="mini-card reveal">
+            <div class="mini-icon mono">02</div>
+            <h3 data-i18n="pCard2T">زنجیره فقط از مدل‌های موجود</h3>
+            <p data-i18n="pCard2B">تابع <code class="mono" dir="ltr">chainFor</code> مدل‌هایی را که پلن فعلی سرو نمی‌کند از زنجیره حذف می‌کند تا یک تلاش و زمان‌بر اضافه سوخت و هدر نرود.</p>
+          </article>
+          <article class="mini-card reveal">
+            <div class="mini-icon mono">03</div>
+            <h3 data-i18n="pCard3T">دریافت جایزه‌ی روزانه درون پروسه</h3>
+            <p data-i18n="pCard3B">دکمه‌ی <b>Claim daily credits</b> در پنل و endpoint تازه‌ی <code class="mono" dir="ltr">POST /checkin/claim-all</code> بونوس روزانه‌ی همه‌ی اکانت‌ها را از درون همان پروسه‌ای که store را در اختیار دارد ثبت می‌کند.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE / SHIM -->
+    <section class="section wrap" id="shim">
+      <div class="section-head reveal">
+        <span class="sec-num mono">03 / ARCHITECTURE</span>
+        <h2 data-i18n="archTitle">Claude Code هم روی مدل‌های صفر-اعتبار</h2>
+        <p data-i18n="archDesc">WorkBuddy به‌خاطر هدر <code class="mono ltr" dir="ltr">x-anthropic-billing-header</code> به کلاینت‌های Anthropic پاسخ ۴۰۳ با کد <code class="mono ltr">11128</code> می‌دهد. یک shim سبک روی پورت ۳۰۲۱ این مشکل و مسئله‌ی انتخاب مدل را با هم حل می‌کند.</p>
+      </div>
+
+      <div class="arch-flow corner-frame ltr reveal" aria-label="Request architecture">
+        <div class="node">
+          <span class="node-tag mono">CLIENT</span>
+          <strong>Claude Code / Desktop</strong>
+          <span class="node-sub mono" dir="auto" data-i18n="nodeClientSub">پیام Anthropic Messages</span>
+        </div>
+        <div class="flow-link">
+          <span class="flow-port mono">:3021</span>
+          <span class="flow-line"><span class="flow-pulse"></span></span>
+        </div>
+        <div class="node node-accent">
+          <span class="node-tag mono">ANTHROPIC SHIM</span>
+          <strong class="mono">anthropic-shim</strong>
+          <span class="node-sub" dir="auto" data-i18n="nodeShimSub">حذف هدر بلاک‌شده + انتخاب مدل رایگانِ دارای ظرفیت</span>
+        </div>
+        <div class="flow-link">
+          <span class="flow-port mono">:3020</span>
+          <span class="flow-line"><span class="flow-pulse"></span></span>
+        </div>
+        <div class="node node-accent">
+          <span class="node-tag mono">PROXY + POOL</span>
+          <strong class="mono">workbuddy-proxy</strong>
+          <span class="node-sub" dir="auto" data-i18n="nodeProxySub">چرخش LRU روی اکانت‌ها · زنجیره‌ی free-first</span>
+        </div>
+        <div class="flow-link">
+          <span class="flow-port mono">HTTPS</span>
+          <span class="flow-line"><span class="flow-pulse"></span></span>
+        </div>
+        <div class="node">
+          <span class="node-tag mono">UPSTREAM</span>
+          <strong>WorkBuddy</strong>
+          <span class="node-sub" dir="auto" data-i18n="nodeUpSub">۱۰ اکانت OAuth · بدون هزینه‌ی اضافی</span>
+        </div>
+      </div>
+
+      <div class="shim-detail-grid">
+        <div class="shim-panel-mock corner-frame reveal ltr">
+          <div class="mock-head">
+            <span class="mono">http://127.0.0.1:3021/ · capacity panel</span>
+            <span class="badge badge-free">mode: prefer</span>
+          </div>
+          <div class="mock-rows mono">
+            <div class="mock-row mock-hl">
+              <span class="mk-id">deepseek-v4.1-flash</span>
+              <span class="badge badge-free">0 cr</span>
+              <span class="mk-room">7/10 room</span>
+            </div>
+            <div class="mock-row">
+              <span class="mk-id">hy4.1-flash</span>
+              <span class="badge badge-free">0 cr</span>
+              <span class="mk-room">5/10 room</span>
+            </div>
+            <div class="mock-row">
+              <span class="mk-id">kimi-k3.2-flash</span>
+              <span class="badge badge-free">0 cr</span>
+              <span class="mk-room">4/10 room</span>
+            </div>
+            <div class="mock-row mock-dim">
+              <span class="mk-id">deepseek-v4.1-flash-sg</span>
+              <span class="badge badge-paid">paid</span>
+              <span class="mk-room">fallback only</span>
+            </div>
+          </div>
+          <div class="mock-reason">
+            <span class="mono muted">current pick →</span> <b class="mono">deepseek-v4.1-flash</b>
+            <p data-i18n="shimReason">چرا این مدل؟ صفر-اعتبار است و حداقل یک اکانت هنوز سهمیه‌ی آن را دارد. فقط وقتی هیچ مدل رایگانی نتواند پاسخ دهد، شیم به اولویت پولی تنزل می‌کند.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid-2">
+          <article class="feat-card reveal">
+            <h3 data-i18n="f1T">اصلاح کراش پروسه در compact</h3>
+            <p data-i18n="f1B">شکست یک worker در <code class="mono" dir="ltr">compact.js</code> روی Node ۱۵+ کل پروکسی را با unhandled rejection می‌کشت. handler هر worker حالا حفظ می‌شود تا فقط خطای اول منتقل شود.</p>
+          </article>
+          <article class="feat-card reveal">
+            <h3 data-i18n="f2T">تست‌های ایزوله از حساب واقعی</h3>
+            <p data-i18n="f2B">تست‌های upstream فایل <code class="mono" dir="ltr">store.json</code> واقعی را بازنویسی می‌کردند و کل پول از دسترس خارج می‌شد! <code class="mono" dir="ltr">npm test</code> حالا هر تست را با پوشه‌ی HOME موقت اجرا می‌کند.</p>
+          </article>
+          <article class="feat-card reveal">
+            <h3 data-i18n="f3T">ابزارهای تشخیصی فقط-خواندنی</h3>
+            <p data-i18n="f3B">چهار ابزار تازه برای دیدن مدل‌های رایگان، حسابرسی مصرف اعتبار، گرفتن بونوس روزانه و راه‌اندازی یکپارچه؛ هیچ‌کدام چیزی را تغییر نمی‌دهند.</p>
+          </article>
+          <article class="feat-card reveal">
+            <h3 data-i18n="f4T">کاملاً مستقل و بدون وابستگی</h3>
+            <p data-i18n="f4B">منطق انتخاب مدل، استخر اکانت‌ها، shim و کل بسته‌ی تست در یک مخزن واحد با مجوز MIT قرار دارد؛ هیچ سرویس واسط یا بسته‌ی خارجی برای اجرا لازم نیست.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF -->
+    <section class="section wrap" id="proof">
+      <div class="proof-band corner-frame reveal">
+        <div class="proof-copy">
+          <span class="sec-num mono">04 / VERIFIED LIVE</span>
+          <h2 data-i18n="proofTitle">عددها حرف می‌زنند، نه وعده‌ها</h2>
+          <p data-i18n="proofDesc">یک درخواست واقعی از مسیر shim ارسال شد و دفتر کل اعتبار پول از حساب‌کتاب سرور خوانده شد؛ نه تخمین، همان موجودی واقعی.</p>
+          <div class="proof-links">
+            <a class="text-link ltr" href="https://github.com/Esmail-sarhadi/workbuddy-proxy/blob/main/docs/FORK-NOTES.md" target="_blank" rel="noopener">docs/FORK-NOTES.md ↗</a>
+            <a class="text-link ltr" href="https://github.com/Esmail-sarhadi/workbuddy-proxy/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md ↗</a>
+          </div>
+        </div>
+        <div class="proof-ledger ltr mono">
+          <div class="pl-row"><span class="pl-k">pick</span><span class="pl-v">hy4.1-flash <em class="accent-text">(0 cr)</em></span></div>
+          <div class="pl-row"><span class="pl-k">latency</span><span class="pl-v">3.6 s · 48 tokens</span></div>
+          <div class="pl-row"><span class="pl-k">account</span><span class="pl-v">fewest requests (297 → 298)</span></div>
+          <div class="pl-row pl-hi"><span class="pl-k">credits</span><span class="pl-v">3390.13 → 3390.13</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICKSTART + FAQ -->
+    <section class="section wrap" id="quickstart">
+      <div class="section-head reveal">
+        <span class="sec-num mono">05 / QUICK START</span>
+        <h2 data-i18n="qsTitle">سه دقیقه تا اولین درخواست</h2>
+        <p data-i18n="qsDesc">فقط Node.js لازم است؛ پروژه حتی یک dependency در زمان اجرا هم ندارد.</p>
+      </div>
+
+      <div class="qs-grid">
+        <div class="code-card corner-frame reveal">
+          <div class="code-tabs" role="tablist" aria-label="Setup steps" id="codeTabs">
+            <button type="button" role="tab" aria-selected="true" class="code-tab active ltr" data-tab="0">1 · Run proxy + shim</button>
+            <button type="button" role="tab" aria-selected="false" class="code-tab ltr" data-tab="1">2 · Connect Claude Code</button>
+            <button type="button" role="tab" aria-selected="false" class="code-tab ltr" data-tab="2">3 · Check-in & tests</button>
+            <button type="button" class="copy-btn mono" id="copyCode" data-i18n="copyBtn">کپی</button>
+          </div>
+          <pre class="code-body ltr" dir="ltr"><code id="codeBlock"></code></pre>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">آیا این پروژه مدل‌های پولی را برای همیشه مسدود می‌کند؟</summary>
+            <p data-i18n="a1">خیر. در حالت پیش‌فرض <code class="mono" dir="ltr">prefer</code> فقط وقتی همه‌ی مدل‌های صفر-اعتبار از کار افتادند، جایگزین پولی در صف قرار می‌گیرد. اگر هم حالت <code class="mono" dir="ltr">free</code> را از پنل فعال کنید، اعتبار هرگز خرج نمی‌شود.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">منطق اصلی این نسخه در چه فایل‌هایی است؟</summary>
+            <p data-i18n="a2">هسته‌ی تغییرات در ۶ فایل در پوشه‌ی <code class="mono" dir="ltr">src/</code> خلاصه می‌شود. در راهنمای <code class="mono" dir="ltr">FORK-NOTES.md</code> معماری، جزئیات پیاده‌سازی و دستورهای بررسی تغییرات گام‌به‌گام نوشته شده است.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">محدودیت فعلی چیست؟</summary>
+            <p data-i18n="a3">لاگ دائمی روی دیسک نوشته نمی‌شود و endpoint سنجش توکن‌ِ <code class="mono" dir="ltr">/v1/messages/count_tokens</code> پیاده‌سازی نشده است؛ هر دو مورد شفاف در مستندات آمده‌اند.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">مجوز استفاده چیست؟ رایگان است؟</summary>
+            <p data-i18n="a4">بله، کد زیر مجوز آزاد MIT منتشر شده است؛ می‌توانید آن را رایگان روی سیستم خودتان اجرا، تغییر و به اشتراک بگذارید.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FOOT -->
+    <section class="final-cta wrap reveal">
+      <div class="final-box corner-frame">
+        <h2 data-i18n="finalTitle">بزن بریم، مدل‌های رایگان صف کشیده‌اند.</h2>
+        <p data-i18n="finalSub">سورس کامل، تست‌ها، shim و مستندات دوزبانه — همه روی گیت‌هاب.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary ltr" href="https://github.com/Esmail-sarhadi/workbuddy-proxy" target="_blank" rel="noopener">
+            <span>github.com/Esmail-sarhadi/workbuddy-proxy</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footLeft">workbuddy-proxy · نسخه‌ی Free-First — توسعه Esmail Sarhadi · مجوز MIT</p>
+      <div class="footer-links ltr">
+        <a href="https://github.com/Esmail-sarhadi/workbuddy-proxy" target="_blank" rel="noopener">Fork</a>
+        <a href="https://github.com/Esmail-sarhadi/workbuddy-proxy/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
