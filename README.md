@@ -3,7 +3,7 @@
 سایت معرفی نسخه‌ی **Free-First** پروژه‌ی `workbuddy-proxy` — دوزبانه (فارسی/انگلیسی با چیدمان راست‌به‌چپ)، سریع و کاملاً ایستا (Static)، بدون هیچ مرحله‌ی build.
 
 - مخزن اصلی پروژه: https://github.com/Esmail-sarhadi/workbuddy-proxy
-- سایت زنده: (بعد از دیپلوی روی Vercel اینجا درج می‌شود)
+- سایت زنده: https://workbuddy-proxy-free-first.vercel.app
 
 ## امکانات صفحه
 
